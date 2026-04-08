@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-
+import IntroAnimation from './IntroAnimation'
 /* ─────────────── EXACT COLORS from video ───────────────
    Nav/Footer bg:  #0e1c21  (very dark teal-black)
    Hero bg:        #112028  (dark teal with diagonal lines)
@@ -46,21 +46,55 @@ const SLIDES = [
     line1: "Empowering Brands",
     line2: "in the",
     highlight: "Digital Era",
-    img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1400&q=85",
+    video: "/assets/videos/hero1.mp4",
   },
   {
     sub: "We craft digital experiences that inspire growth, engagement, and long-lasting success.",
     line1: "Innovation Meets",
     line2: "",
     highlight: "Impact",
-    img: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=85",
+    video: "/assets/videos/hero2.mp4",
   },
   {
     sub: "From strategy to execution — we turn your vision into a powerful digital reality.",
     line1: "Your Vision.",
     line2: "Our",
     highlight: "Expertise.",
-    img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=85",
+    video: "/assets/videos/hero3.mp4",
+  },
+];
+
+/* ── Case Studies ── */
+const CASE_STUDIES = [
+  {
+    video: "/assets/videos/hero1.mp4",
+    title: "E-Commerce Redesign for FashionHub",
+    desc: "Redesigned the full shopping experience, resulting in a 42% increase in conversions and 3x faster load times.",
+    tag: "Web Development",
+  },
+  {
+    video: "/assets/videos/hero2.mp4",
+    title: "SEO Campaign for MediCare Clinic",
+    desc: "Implemented a targeted SEO strategy that pushed the brand to #1 on Google within 4 months, driving 5x organic traffic.",
+    tag: "Digital Marketing",
+  },
+  {
+    video: "/assets/videos/hero3.mp4",
+    title: "Mobile App for LogiTrack",
+    desc: "Built a cross-platform logistics tracking app used by 10,000+ drivers, reducing delivery errors by 60%.",
+    tag: "Mobile App",
+  },
+  {
+    video: "/assets/videos/hero4.mp4",
+    title: "Brand Identity for NovaBrew Coffee",
+    desc: "Created a full brand identity from scratch — logo, packaging, and guidelines — that launched the brand into 3 new markets.",
+    tag: "Branding",
+  },
+  {
+    video: "/assets/videos/hero5.mp4",
+    title: "Cloud Migration for FinEdge Solutions",
+    desc: "Migrated legacy infrastructure to AWS, cutting operational costs by 35% and achieving 99.9% uptime.",
+    tag: "Cloud & Hosting",
   },
 ];
 
@@ -123,6 +157,7 @@ export default function NovularHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [statsOn, setStatsOn] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const statsRef = useRef<HTMLDivElement>(null);
 
   const c1 = useCounter(90, 1600, statsOn);
@@ -154,12 +189,18 @@ export default function NovularHome() {
     { label: "Home", href: "#home" },
     { label: "About Us", href: "#about" },
     { label: "Our Services", href: "#services" },
+    { label: "Case Studies", href: "#case-studies" },
     { label: "Why Choose Us", href: "#why" },
     { label: "Contact Us", href: "#contact" },
   ];
 
   return (
     <>
+      {!introDone && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999 }}>
+          <IntroAnimation onComplete={() => setIntroDone(true)} />
+        </div>
+      )}
       {/* ── Google Fonts: Nunito Sans (matches the video perfectly) ── */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap');
@@ -168,22 +209,24 @@ export default function NovularHome() {
         html { scroll-behavior: smooth; }
         body {
           font-family: 'Nunito Sans', sans-serif;
-          background: #fff;
+          background: #f4f7f9;
           color: #1a1a2e;
           overflow-x: hidden;
+          max-width: 100vw;
         }
+        #__next, main { overflow-x: hidden; max-width: 100vw; }
 
         /* ──── NAVBAR ──── */
         .nav {
           position: fixed; top: 0; left: 0; right: 0; z-index: 200;
           height: 78px;
-          background: #0e1c21;
+          background: #1a2e3a;
           display: flex; align-items: center;
           padding: 0 48px;
-          border-bottom: 1px solid rgba(255,255,255,0.06);
+          border-bottom: 1px solid rgba(0,0,0,0.08);
           transition: box-shadow .3s;
         }
-        .nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.5); }
+        .nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.12); }
 
         /* Logo */
         .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
@@ -193,7 +236,7 @@ export default function NovularHome() {
           clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%);
         }
         .logo-text {
-          color: #fff; font-size: 20px; font-weight: 900;
+          color: #ffffff; font-size: 20px; font-weight: 900;
           letter-spacing: 2.5px; font-family: 'Nunito Sans', sans-serif;
         }
 
@@ -203,7 +246,7 @@ export default function NovularHome() {
           margin: 0 auto; padding: 0 40px;
         }
         .nav-links a {
-          color: rgba(255,255,255,.88);
+          color: rgba(255,255,255,.55);
           text-decoration: none; font-size: 15px; font-weight: 600;
           transition: color .2s;
         }
@@ -216,7 +259,7 @@ export default function NovularHome() {
           display: flex; align-items: center; justify-content: center;
           font-size: 18px;
         }
-        .nav-cta-text .label { color: rgba(255,255,255,.65); font-size: 12px; font-weight: 600; }
+        .nav-cta-text .label { color: rgba(255,255,255,.55); font-size: 12px; font-weight: 600; }
         .nav-cta-text .phone { color: #fff; font-size: 16px; font-weight: 800; }
 
         /* Hamburger */
@@ -226,13 +269,14 @@ export default function NovularHome() {
         /* Mobile menu */
         .mobile-nav {
           display: none; position: fixed; top: 78px; left: 0; right: 0; z-index: 199;
-          background: #0e1c21; flex-direction: column; padding: 16px 32px 24px;
-          border-top: 1px solid rgba(255,255,255,.08);
+          background: #ffffff; flex-direction: column; padding: 16px 32px 24px;
+          border-top: 1px solid rgba(0,0,0,.08);
+          box-shadow: 0 8px 24px rgba(0,0,0,.1);
         }
         .mobile-nav.open { display: flex; }
         .mobile-nav a {
-          color: #fff; text-decoration: none; font-size: 16px; font-weight: 600;
-          padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+          color: #1a1a2e; text-decoration: none; font-size: 16px; font-weight: 600;
+          padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.07);
         }
 
         /* ──── HERO ──── */
@@ -240,7 +284,7 @@ export default function NovularHome() {
           position: relative; height: 100vh; min-height: 640px;
           display: flex; align-items: center; overflow: hidden;
           padding-top: 78px;
-          background: #112028;
+          background: #d6eaf5;
         }
 
         /* diagonal lines overlay — exact match */
@@ -251,28 +295,27 @@ export default function NovularHome() {
             -45deg,
             transparent 0px,
             transparent 18px,
-            rgba(255,255,255,.025) 18px,
-            rgba(255,255,255,.025) 19px
+            rgba(0,0,0,.03) 18px,
+            rgba(0,0,0,.03) 19px
           );
         }
 
         .hero-bg {
           position: absolute; inset: 0; z-index: 0;
         }
-        .hero-bg img {
+        .hero-bg video {
           position: absolute; right: 0; top: 0;
-          width: 68%; height: 100%; object-fit: cover; object-position: center top;
-          filter: grayscale(100%) brightness(.55) sepia(.3) hue-rotate(160deg) saturate(1.2);
+          width: 78%; height: 100%; object-fit: cover; object-position: center top;
         }
-        /* dark gradient left-to-right over image */
+        /* light gradient left-to-right over image */
         .hero-bg::after {
           content: '';
           position: absolute; inset: 0;
           background: linear-gradient(
             to right,
-            #112028 36%,
-            rgba(17,32,40,.82) 55%,
-            rgba(17,32,40,.3) 100%
+            #d6eaf5 28%,
+            rgba(214,234,245,.82) 46%,
+            rgba(214,234,245,.2) 60%
           );
         }
 
@@ -288,21 +331,21 @@ export default function NovularHome() {
 
         .hero-content {
           position: relative; z-index: 4;
-          padding-left: 80px; max-width: 780px;
+          padding-left: 40px; max-width: 780px;
         }
         .hero-sub {
-          color: #f5c100; font-size: 15px; font-weight: 600;
+          color: #c49a00; font-size: 15px; font-weight: 600;
           margin-bottom: 22px; line-height: 1.5;
         }
         .hero-h1 {
           font-size: clamp(48px, 6.5vw, 86px);
-          font-weight: 900; color: #fff; line-height: 1.07;
+          font-weight: 900; color: #1a1a2e; line-height: 1.07;
           margin-bottom: 0;
         }
-        /* the dark pill that wraps "Digital Era" etc */
+        /* the light pill that wraps "Digital Era" etc */
         .hero-pill {
           display: inline-flex; align-items: center; gap: 12px;
-          background: #0e1c21; border-radius: 60px;
+          background: #1a1a2e; border-radius: 60px;
           padding: 6px 22px 6px 8px;
           margin-top: 10px;
         }
@@ -317,7 +360,7 @@ export default function NovularHome() {
           color: #f5c100; font-size: 32px; font-weight: 900; line-height: 1;
         }
         .hero-dot-icon {
-          width: 14px; height: 14px; background: rgba(255,255,255,.4); border-radius: 2px;
+          width: 14px; height: 14px; background: rgba(0,0,0,.25); border-radius: 2px;
         }
 
         /* Slide dots bottom-right */
@@ -327,10 +370,10 @@ export default function NovularHome() {
         }
         .hero-dot {
           width: 11px; height: 11px; border-radius: 50%;
-          border: 2px solid rgba(255,255,255,.7);
+          border: 2px solid rgba(0,0,0,.4);
           background: transparent; cursor: pointer; transition: background .3s;
         }
-        .hero-dot.active { background: #fff; }
+        .hero-dot.active { background: #1a1a2e; }
 
         /* ──── TICKER ──── */
         .ticker {
@@ -359,7 +402,7 @@ export default function NovularHome() {
         .about { padding: 90px 0 90px; background: #fff; }
         .about-inner {
           max-width: 1440px; margin: 0 auto; padding: 0 80px;
-          display: grid; grid-template-columns: 420px 1fr 420px; gap: 40px;
+          display: grid; grid-template-columns: minmax(0,420px) 1fr minmax(0,420px); gap: 40px;
           align-items: start;
         }
 
@@ -371,7 +414,7 @@ export default function NovularHome() {
         }
         .badge-50 {
           position: absolute; bottom: -24px; right: -24px;
-          background: #0e1c21; border: 2px solid #f5c100;
+          background: #1a3a4a; border: 2px solid #f5c100;
           padding: 16px 22px; display: flex; align-items: center; gap: 14px;
           z-index: 5;
         }
@@ -381,7 +424,7 @@ export default function NovularHome() {
 
         .about-center { text-align: center; padding: 0 20px; }
         .about-icon-btn {
-          width: 70px; height: 70px; background: #0e1c21; border-radius: 50%;
+          width: 70px; height: 70px; background: #1a3a4a; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
           margin: 0 auto 20px; cursor: pointer;
         }
@@ -408,7 +451,7 @@ export default function NovularHome() {
 
         /* ──── SERVICES DARK ──── */
         .services-dark {
-          background: #112028;
+          background: #e8f2f8;
           position: relative; overflow: hidden;
         }
         /* subtle crosshatch */
@@ -418,7 +461,7 @@ export default function NovularHome() {
           background-image: repeating-linear-gradient(
             -45deg,
             transparent 0, transparent 20px,
-            rgba(255,255,255,.015) 20px, rgba(255,255,255,.015) 21px
+            rgba(0,0,0,.02) 20px, rgba(0,0,0,.02) 21px
           );
         }
         .services-header {
@@ -428,7 +471,7 @@ export default function NovularHome() {
         }
         .services-h2 {
           font-size: clamp(32px, 3.8vw, 50px); font-weight: 900;
-          color: #fff; line-height: 1.12; max-width: 560px;
+          color: #1a1a2e; line-height: 1.12; max-width: 560px;
         }
         .btn-yellow-contact {
           background: #f5c100; color: #1a1a2e; padding: 16px 40px;
@@ -443,18 +486,18 @@ export default function NovularHome() {
           position: relative; z-index: 1;
         }
         .services-grid {
-          display: grid; grid-template-columns: repeat(5, 1fr);
-          background: rgba(255,255,255,.07);
-          border: 1px solid rgba(255,255,255,.07);
+          display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
+          background: rgba(0,0,0,.05);
+          border: 1px solid rgba(0,0,0,.08);
           margin-top: 50px;
         }
         .svc-card {
-          background: #fff; padding: 40px 28px 36px;
-          border-right: 1px solid rgba(255,255,255,.07);
-          border-bottom: 1px solid rgba(255,255,255,.07);
-          transition: background .25s;
+          background: #ffffff; padding: 40px 28px 36px;
+          border-right: 1px solid rgba(0,0,0,.07);
+          border-bottom: 1px solid rgba(0,0,0,.07);
+          transition: background .25s, box-shadow .25s;
         }
-        .svc-card:hover { background: #fafafa; }
+        .svc-card:hover { background: #f0f8ff; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
         .svc-card img {
           width: 120px; height: 120px; object-fit: contain;
           margin-bottom: 20px; display: block;
@@ -467,9 +510,93 @@ export default function NovularHome() {
         .svc-title { font-size: 17px; font-weight: 800; color: #1a1a2e; margin-bottom: 12px; line-height: 1.3; }
         .svc-desc { font-size: 13.5px; color: #6b7280; line-height: 1.72; }
 
+        /* ──── CASE STUDIES ──── */
+        .case-studies {
+          background: #ddeef7;
+          padding: 90px 0 90px;
+          position: relative; overflow: hidden;
+        }
+        .case-studies::before {
+          content: '';
+          position: absolute; inset: 0;
+          background-image: repeating-linear-gradient(
+            -45deg,
+            transparent 0, transparent 20px,
+            rgba(0,0,0,.02) 20px, rgba(0,0,0,.02) 21px
+          );
+        }
+        .cs-inner { position: relative; z-index: 1; }
+        .cs-header { margin-bottom: 48px; padding-left: 110px; }
+        .cs-scroll-wrap {
+          overflow-x: auto; overflow-y: hidden;
+          padding: 0 110px 32px;
+          scrollbar-width: thin;
+          scrollbar-color: #f5c100 rgba(0,0,0,.08);
+        }
+        .cs-scroll-wrap::-webkit-scrollbar { height: 4px; }
+        .cs-scroll-wrap::-webkit-scrollbar-track { background: rgba(0,0,0,.06); }
+        .cs-scroll-wrap::-webkit-scrollbar-thumb { background: #f5c100; border-radius: 2px; margin: 0 40px; }
+        .cs-list {
+          display: flex; flex-direction: row; gap: 24px;
+          width: max-content;
+        }
+        .cs-item {
+          width: 320px; flex-shrink: 0;
+          display: flex; flex-direction: column;
+          background: #ffffff;
+          border: 1px solid rgba(0,0,0,.1);
+          overflow: hidden;
+          transition: border-color .3s, box-shadow .3s;
+        }
+        .cs-item:hover { border-color: #f5c100; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+        .cs-video-wrap {
+          height: 200px; overflow: hidden; flex-shrink: 0;
+        }
+        .cs-video-wrap video {
+          width: 100%; height: 100%; object-fit: cover;
+          filter: brightness(.75);
+          transition: filter .4s, transform .4s;
+        }
+        .cs-item:hover .cs-video-wrap video {
+          filter: brightness(.95);
+          transform: scale(1.04);
+        }
+        .cs-content {
+          padding: 28px 26px 24px;
+          display: flex; flex-direction: column; flex: 1;
+        }
+        .cs-tag {
+          display: inline-block;
+          background: #f5c100; color: #1a1a2e;
+          font-size: 10px; font-weight: 800;
+          letter-spacing: 1.5px; text-transform: uppercase;
+          padding: 4px 10px; margin-bottom: 14px;
+          width: fit-content;
+        }
+        .cs-title {
+          font-size: 17px; font-weight: 900; color: #1a1a2e;
+          line-height: 1.35; margin-bottom: 10px;
+        }
+        .cs-desc {
+          font-size: 13px; color: #5a6474;
+          line-height: 1.72; flex: 1;
+        }
+        .cs-arrow {
+          margin-top: 18px; color: #f5c100;
+          font-size: 20px; font-weight: 900;
+          display: inline-block; transition: transform .2s;
+        }
+        .cs-item:hover .cs-arrow { transform: translateX(6px); }
+
+        @media (max-width: 960px) {
+          .cs-header { padding: 0 24px; }
+          .cs-scroll-wrap { padding: 0 24px 24px; }
+          .cs-item { width: 280px; }
+        }
+
         /* ──── STATS ──── */
         .stats-section {
-          background: #f0ede6;
+          background: #eef5f9;
           /* triangle pattern exact match */
           background-image:
             linear-gradient(60deg, rgba(0,0,0,.04) 25%, transparent 25%),
@@ -481,7 +608,7 @@ export default function NovularHome() {
         }
         .stats-inner { max-width: 1440px; margin: 0 auto; }
         .stats-grid {
-          display: grid; grid-template-columns: repeat(4, 1fr);
+          display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
           gap: 0; margin-bottom: 60px;
           border-right: 1px solid rgba(0,0,0,.1);
         }
@@ -534,7 +661,7 @@ export default function NovularHome() {
 
         /* ──── WHY CHOOSE US ──── */
         .why-section {
-          background: #f0ede6;
+          background: #eef5f9;
           background-image:
             linear-gradient(60deg, rgba(0,0,0,.03) 25%, transparent 25%),
             linear-gradient(-60deg, rgba(0,0,0,.03) 25%, transparent 25%),
@@ -546,7 +673,7 @@ export default function NovularHome() {
         .why-inner { max-width: 1440px; margin: 0 auto; }
         /* 3-column checklist grid */
         .why-grid {
-          display: grid; grid-template-columns: repeat(3, 1fr);
+          display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
           gap: 0 60px; margin-top: 40px;
         }
         .why-item {
@@ -562,7 +689,7 @@ export default function NovularHome() {
         .contact-section { background: #fff; padding: 90px 80px; }
         .contact-inner {
           max-width: 1440px; margin: 0 auto;
-          display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+          display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 80px; align-items: start;
         }
         .contact-label-wrap { margin-bottom: 18px; }
         .contact-h2 {
@@ -609,16 +736,16 @@ export default function NovularHome() {
         .cf-textarea { height: 140px; resize: vertical; }
         .cf-submit {
           width: 100%; margin-top: 14px;
-          background: #0e1c21; color: #fff;
+          background: #1a2e3a; color: #fff;
           padding: 17px; font-size: 16px; font-weight: 800;
           border: none; cursor: pointer; font-family: 'Nunito Sans', sans-serif;
           transition: background .2s;
         }
-        .cf-submit:hover { background: #1a3040; }
+        .cf-submit:hover { background: #243d4d; }
 
         /* ──── FOOTER ──── */
         .footer {
-          background: #0e1c21; padding: 64px 80px 0;
+          background: #1a2e3a; padding: 64px 80px 0;
           position: relative; overflow: hidden;
         }
         /* subtle triangle accent top-right */
@@ -631,7 +758,7 @@ export default function NovularHome() {
         }
         .footer-grid {
           max-width: 1440px; margin: 0 auto;
-          display: grid; grid-template-columns: 1.4fr 1fr 1.2fr;
+          display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.2fr);
           gap: 64px; padding-bottom: 48px;
         }
         .footer-desc { color: rgba(255,255,255,.5); font-size: 15px; line-height: 1.75; margin-top: 18px; }
@@ -645,7 +772,7 @@ export default function NovularHome() {
         .footer-links a:hover { color: #f5c100; }
         .f-contact-item {
           display: flex; gap: 14px; align-items: flex-start;
-          color: rgba(255,255,255,.6); font-size: 14.5px; line-height: 1.6;
+          color: rgba(255, 255, 255, 0.6); font-size: 14.5px; line-height: 1.6;
           margin-bottom: 18px;
         }
         .f-contact-item .icon { color: #f5c100; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
@@ -662,7 +789,7 @@ export default function NovularHome() {
         /* ──── SCROLL TOP ──── */
         .scroll-top {
           position: fixed; bottom: 28px; right: 28px; z-index: 999;
-          width: 44px; height: 44px; background: #0e1c21; color: #fff;
+          width: 44px; height: 44px; background: #1a2e3a; color: #fff;
           border: none; border-radius: 50%; font-size: 18px;
           display: flex; align-items: center; justify-content: center;
           cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.35);
@@ -730,7 +857,9 @@ export default function NovularHome() {
       {/* ─── HERO ─── */}
       <section id="home" className="hero">
         <div className="hero-bg">
-          <img src={SLIDES[slide].img} alt="" />
+          <video key={SLIDES[slide].video} autoPlay muted loop playsInline>
+            <source src={SLIDES[slide].video} type="video/mp4" />
+          </video>
         </div>
         <div className="hero-diamond" />
 
@@ -845,6 +974,37 @@ export default function NovularHome() {
                 <div className="svc-desc">{s.desc}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CASE STUDIES ─── */}
+      <section id="case-studies" className="case-studies">
+        <div className="cs-inner">
+          <div className="cs-header">
+            <div className="section-label" style={{ color: "#f5c100" }}>OUR WORK</div>
+            <h2 style={{ fontSize: "clamp(32px,3.8vw,48px)", fontWeight: 900, color: "#1a1a2e", lineHeight: 1.12, maxWidth: 560 }}>
+              Real Results for<br />Real Businesses
+            </h2>
+          </div>
+          <div className="cs-scroll-wrap">
+            <div className="cs-list">
+              {CASE_STUDIES.map(cs => (
+                <div className="cs-item" key={cs.title}>
+                  <div className="cs-video-wrap">
+                    <video autoPlay muted loop playsInline>
+                      <source src={cs.video} type="video/mp4" />
+                    </video>
+                  </div>
+                  <div className="cs-content">
+                    <span className="cs-tag">{cs.tag}</span>
+                    <div className="cs-title">{cs.title}</div>
+                    <div className="cs-desc">{cs.desc}</div>
+                    <span className="cs-arrow">→</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
